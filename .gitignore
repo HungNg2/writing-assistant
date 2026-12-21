@@ -1,0 +1,23 @@
+# Node
+node_modules/
+dist/
+.output/
+.wxt/
+coverage/
+test-results/
+
+# Signed or packed addon
+*.xpi
+*.zip
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+
+# Personal sentences used to compare AI models (never commit)
+server/eval/private/
+
+# Claude Code: personal settings
+.claude/settings.local.json
