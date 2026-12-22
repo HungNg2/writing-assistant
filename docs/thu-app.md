@@ -26,7 +26,7 @@ Cần [Node](https://nodejs.org) từ bản 22.18 và API key của ít nhất m
 
 1. Trong thư mục repo: `npm ci`, rồi chép `server/.env.example` thành `server/.env`.
 2. Chạy `npm run new-device -w server -- laptop`. Lệnh in ra mã truy cập (`Token`) và một dòng `DEVICES=...`.
-3. Mở `server/.env`: thay dòng `DEVICES`, điền key vào dòng của AI bạn dùng. Với Gemini và DeepSeek, thay cả `<gemini model>` hoặc `<deepseek model>` bằng tên model thật. AI không có key thì tự ẩn. File này không vào git; đừng gửi nó cho ai.
+3. Mở `server/.env`: thay dòng `DEVICES`, điền key vào dòng của AI bạn dùng. Với Gemini và DeepSeek, thay cả `<gemini model>` hoặc `<deepseek model>` bằng tên model thật (`npm run models -w server` in ra danh sách sau khi đã điền key). AI không có key thì tự ẩn. File này không vào git; đừng gửi nó cho ai.
 4. Chạy `npm start -w server` và để cửa sổ đó mở.
 5. Trong trang cài đặt của addon: bỏ chọn dữ liệu mẫu, nhập `http://localhost:8080` và mã truy cập, bấm **Lưu và kiểm tra kết nối**.
 

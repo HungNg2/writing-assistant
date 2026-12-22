@@ -13,6 +13,8 @@
   "scripts": {
     "start": "node --env-file=.env src/main.ts",
     "typecheck": "tsc --noEmit",
-    "new-device": "node scripts/new-device.ts"
+    "new-device": "node scripts/new-device.ts",
+    "eval": "node --env-file=.env eval/run.ts",
+    "models": "node --env-file=.env eval/models.ts"
   }
 }
