@@ -146,9 +146,11 @@ function createProvider(c: ProviderConfig & { key: string }): AiProvider;
 ```
 
 - `PROVIDERS` (JSON) và `DEVICES` (JSON `{ "laptop": "<sha256 hex>" }`) là biến môi trường. AI nào chưa có key thì bị ẩn, không báo lỗi. Không có AI nào thì server dừng với thông báo rõ.
-- Mặc định: Gemini `https://generativelanguage.googleapis.com/v1beta/openai/`, DeepSeek `https://api.deepseek.com`, Claude `claude-haiku-5-5`. Tên model Gemini và DeepSeek lấy từ danh sách model thật ở Task 5; tài liệu tìm được chưa thống nhất.
+- Không có AI mặc định trong code; mẫu nằm ở `server/.env.example`: Gemini `https://generativelanguage.googleapis.com/v1beta/openai/`, DeepSeek `https://api.deepseek.com`, Claude `claude-haiku-5-5`. Tên model Gemini và DeepSeek lấy từ danh sách model thật ở Task 5; tài liệu tìm được chưa thống nhất.
 - Bộ `openai`: `response_format: { type: "json_object" }`, kèm JSON Schema trong lời nhắc hệ thống (DeepSeek yêu cầu lời nhắc phải nhắc tới JSON), rồi tự kiểm tra bằng zod.
-- Bộ `claude`: `client.messages.parse` với `zodOutputFormat(schema)`, `effort: "low"`, `max_tokens: 4000`; chỉ nhận khi `stop_reason === "end_turn"`.
+- Bộ `claude`: `client.messages.create` với `zodOutputFormat(schema)`, `effort: "low"`, `max_tokens: 16000` (phần suy nghĩ cũng tính vào đây); chỉ đọc kết quả khi `stop_reason === "end_turn"`. Không dùng `messages.parse`, vì nó báo lỗi JSON trước khi đọc được `stop_reason`.
+- Gemini báo key sai bằng HTTP 400 trong một mảng (đo ngày 22/12/2026), phải đổi thành `provider_key`.
+- Cả hai SDK đặt `logLevel: "off"`, vì biến `OPENAI_LOG` hoặc `ANTHROPIC_LOG` khiến SDK in cả nội dung người dùng.
 - Cả hai SDK đặt `maxRetries: 0`, vì việc thử lại do Task 4 quản lý.
 
 - [ ] **Step 1: Viết test hỏng** (server HTTP giả tại localhost)
