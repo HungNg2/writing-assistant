@@ -10,6 +10,6 @@ Trang này chỉ tả app đang ở đâu, luôn gọn trong một màn hình. P
 | Khung chung | Định nghĩa dữ liệu giữa addon và server, các lệnh kiểm tra, CI (đang tắt) | |
 | Server | Tra từ, sửa câu, viết lại theo năm sắc thái; mới thử với AI giả | Lệnh HTTP, mã truy cập, giới hạn; chất lượng với AI thật |
 | Kết nối AI | Đọc cấu hình, gọi AI kiểu OpenAI (Gemini, DeepSeek) và Claude, mã lỗi chung; mới thử với server giả | Thử với key thật; chưa chốt AI mặc định (D4) |
-| Addon: đọc và thay chữ | Thiết kế | Tất cả |
+| Addon: đọc và thay chữ | Tách từ, câu và ngữ cảnh từ một đoạn chữ | Đọc và thay chữ trong ô nhập thật |
 | Addon: thẻ và cài đặt | Phác thảo trong [tổng quan](00-tong-quan.md#3-trải-nghiệm) | Tất cả |
 | Cài đặt trên các máy | Thiết kế | Tất cả |
