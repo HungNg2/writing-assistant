@@ -12,6 +12,7 @@
   },
   "scripts": {
     "start": "node --env-file=.env src/main.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "new-device": "node scripts/new-device.ts"
   }
 }

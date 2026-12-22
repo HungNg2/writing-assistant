@@ -12,4 +12,4 @@ Trang này chỉ tả app đang ở đâu, luôn gọn trong một màn hình. P
 | Kết nối AI | Đọc cấu hình, gọi AI kiểu OpenAI (Gemini, DeepSeek) và Claude, mã lỗi chung; mới thử với server giả | Thử với key thật; chưa chốt AI mặc định (D4) |
 | Addon: đọc và thay chữ | Tách từ, câu, ngữ cảnh; đọc và thay chữ trên bốn loại ô nhập, mới thử trong Chromium | Thử trên Firefox, WhatsApp Web, Messenger, Gmail |
 | Addon: thẻ và cài đặt | Thẻ Từ và Câu, nút cho đoạn bôi đen, chọn AI, trang cài đặt, bật/tắt theo trang, chế độ dữ liệu mẫu; mới thử trong Chromium với AI giả | Thử trên Firefox, góp ý giao diện |
-| Cài đặt trên các máy | Thiết kế | Tất cả |
+| Cài đặt trên các máy | Hai file zip để cài tạm, lệnh tạo mã truy cập, [chạy server trên máy](thu-app.md#thử-với-ai-thật-trên-máy-này) | Cloud Run, ký file Firefox, cài trên các máy |

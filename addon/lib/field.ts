@@ -81,12 +81,12 @@ const insertText: Way = (_, next) => {
 };
 const paste: Way = (element, next) => {
   // In Firefox a page can only read objects that were made in its own world.
-  const world = globalThis as { wrappedJSObject?: typeof globalThis; cloneInto?: unknown };
-  const page = world.wrappedJSObject ?? globalThis;
+  // Its content scripts have a global of their own, so this has to be "window", not "globalThis".
+  const page = (window as { wrappedJSObject?: typeof globalThis }).wrappedJSObject ?? globalThis;
   const data = new page.DataTransfer();
   data.setData("text/plain", next);
   const init = { bubbles: true, cancelable: true, clipboardData: data };
-  const pageInit = typeof world.cloneInto === "function" ? Object.assign(new page.Object(), init) : init;
+  const pageInit = "cloneInto" in globalThis ? Object.assign(new page.Object(), init) : init;
   element.dispatchEvent(new page.ClipboardEvent("paste", pageInit));
 };
 

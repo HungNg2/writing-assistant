@@ -6,7 +6,7 @@ Personal Firefox and Chrome extension for writing in German and English. Double-
 
 ## Development
 
-Needs Node 22.12 or newer.
+Needs Node 22.18 or newer.
 
 ```
 npm ci
@@ -22,7 +22,7 @@ npm run zip -w addon    # the same as two zip files
 
 ## Running the server
 
-Copy `server/.env.example` to `server/.env`, fill it in, then run `npm start -w server`. It listens on `127.0.0.1:8080`; set `PORT` and `HOST` to change that.
+Copy `server/.env.example` to `server/.env`, fill it in (`npm run new-device -w server -- laptop` makes the access token and its `DEVICES` line), then run `npm start -w server`. It listens on `127.0.0.1:8080`; set `PORT` and `HOST` to change that.
 
 The daily limit is counted in memory and starts again at 0 when the server restarts. Set a spending limit at each AI company too: that is the only hard stop.
 
