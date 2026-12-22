@@ -1,6 +1,6 @@
 {
   "name": "@writing-assistant/addon",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "private": true,
   "type": "module",
   "scripts": {
@@ -13,6 +13,7 @@
     "@hono/node-server": "^2.1.13",
     "@lexical/history": "0.54.0",
     "@lexical/rich-text": "0.54.0",
+    "@types/selenium-webdriver": "4.35.7",
     "esbuild": "0.28.2",
     "lexical": "0.54.0",
     "playwright": "1.63.0",
@@ -22,6 +23,7 @@
     "prosemirror-schema-basic": "1.2.5",
     "prosemirror-state": "1.4.4",
     "prosemirror-view": "1.45.0",
+    "selenium-webdriver": "4.55.0",
     "web-ext": "^10.10.0",
     "wxt": "^0.21.5"
   },

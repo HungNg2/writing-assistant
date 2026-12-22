@@ -15,7 +15,7 @@ export default defineConfig({
           browser_specific_settings: {
             gecko: {
               id: "writing-assistant@personal.local",
-              strict_min_version: "142.0",
+              strict_min_version: "153.0",
               // Text the user clicks on goes to the owner's own server.
               data_collection_permissions: { required: ["personalCommunications", "websiteContent"] },
             },

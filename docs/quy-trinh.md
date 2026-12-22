@@ -43,6 +43,14 @@ Khi CI tắt:
 - PR đổi cách addon chạy trong trình duyệt thì cần thêm một lượt thử trên Firefox và Chrome thật trước khi merge.
 - Dấu xanh trên PR không nói lên điều gì, vì GitHub coi job bị bỏ qua là đạt.
 
+**Thử trên Firefox.** `npm test` chỉ dùng Chromium và bỏ qua bài thử Firefox nếu không có sẵn Firefox. PR đổi `addon/` thì chạy thêm, với Firefox và geckodriver bất kỳ từ bản 153:
+
+```
+FIREFOX_BIN=<firefox> GECKODRIVER_BIN=<geckodriver> npm test -- addon/test/firefox.e2e.test.ts
+```
+
+Trong phiên cloud, cả hai cài được từ conda-forge: `micromamba create -p <thư mục> --override-channels -c https://conda.anaconda.org/conda-forge firefox geckodriver`. Bài thử này không thay cho lượt thử trên WhatsApp Web, Messenger và Gmail.
+
 Chạy bằng tay trên một nhánh:
 
 ```

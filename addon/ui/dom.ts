@@ -23,7 +23,10 @@ export function openHost(style: string): { host: HTMLElement; root: ShadowRoot }
   host.style.cssText = "all:initial;font:14px/1.45 system-ui,sans-serif;color-scheme:light dark;position:fixed;z-index:2147483647";
   // Closed, so that a page cannot press "Thay" or a tone by itself. Tests need to look inside.
   const root = host.attachShadow({ mode: import.meta.env.MODE === "test" ? "open" : "closed" });
-  root.append(h("style", {}, style));
+  // Not a <style> element: Firefox blocks those on pages with a strict content security policy.
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(style);
+  root.adoptedStyleSheets = [sheet];
   // Pressing a button must not take the focus and the selection away from the text box.
   root.addEventListener("mousedown", (event) => {
     if (!(event.target instanceof HTMLSelectElement)) event.preventDefault();

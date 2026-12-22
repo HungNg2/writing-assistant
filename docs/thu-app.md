@@ -4,7 +4,7 @@
 
 Lấy hai file zip mới nhất, hoặc tự tạo bằng `npm run zip -w addon` (file nằm trong `addon/.output/`).
 
-- **Firefox (từ bản 142):** mở `about:debugging#/runtime/this-firefox`, bấm *Load Temporary Add-on* rồi chọn file zip. Addon mất khi đóng Firefox, vì chưa được Mozilla ký.
+- **Firefox (từ bản 153):** mở `about:debugging#/runtime/this-firefox`, bấm *Load Temporary Add-on* rồi chọn file zip. Addon mất khi đóng Firefox, vì chưa được Mozilla ký.
 - **Chrome (từ bản 126):** giải nén file zip, mở `chrome://extensions`, bật *Developer mode*, bấm *Load unpacked* rồi chọn thư mục vừa giải nén.
 
 Trang cài đặt tự mở sau khi cài.

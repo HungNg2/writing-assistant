@@ -21,7 +21,7 @@ Personal browser extension (single user, the owner) for Firefox and Chrome, plus
 - Language: issues, `docs/` and the extension's interface in Vietnamese; code, commits and PR text in English.
 
 ## Where work runs
-- **Cloud sessions (Linux container):** code and tests, with Chromium through Playwright. There is no Firefox and no logged-in WhatsApp, Messenger or Gmail. Do not claim anything about those from a cloud session; say it needs a check in the owner's browser.
+- **Cloud sessions (Linux container):** code and tests, with Chromium through Playwright. Firefox is not preinstalled; `docs/quy-trinh.md` says how to get it and run the Firefox test. There is no logged-in WhatsApp, Messenger or Gmail. Do not claim anything about those from a cloud session; say it needs a check in the owner's browser.
 - **The owner's computers:** Firefox, logged-in sites, installing the extension, Google Cloud.
 - Each cloud task works on its own branch and reports back.
 

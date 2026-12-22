@@ -20,9 +20,13 @@ Lần nào cũng thay đúng chữ "die" thứ hai, không phát sự kiện ph�
 
 Trên Windows, bấm đúp có thể chọn luôn dấu cách sau từ. Addon phải bỏ dấu cách này ra, nếu không hai từ sẽ dính vào nhau. Addon thử đã giả lập trường hợp này.
 
+## Kết quả trong Firefox
+
+Đo ngày 22/12/2026 bằng addon thật trong Firefox 153 ESR và 162 trên Linux. Cách A giữ được chữ và hoàn tác được trên cả bốn loại ô ở trên. Có một lỗi riêng của Firefox: khi chữ bị thay chiếm trọn một nút, ví dụ một từ in đậm, dấu cách ngay sau nó bị mất. Addon tránh bằng cách đặt `white-space: pre-wrap` đúng trong lúc thay.
+
 ## Kết quả trên trang thật
 
-Chưa thử, theo dõi ở [SPIKE2](https://github.com/HungNg2/writing-assistant/issues/2). Kết quả trong Chromium ở trên **không** nói gì về Firefox, WhatsApp Web, Messenger hay Gmail.
+Chưa thử, theo dõi ở [SPIKE2](https://github.com/HungNg2/writing-assistant/issues/2). Kết quả ở trên **không** nói gì về WhatsApp Web, Messenger hay Gmail.
 
 | Trang | Firefox | Chrome |
 |---|---|---|

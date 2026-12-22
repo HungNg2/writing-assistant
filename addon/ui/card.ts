@@ -46,6 +46,21 @@ export function openCard({ field, target, word, at, ask, onClose }: CardOptions)
   /** Goes up when another AI is chosen, so that late answers of the old one are dropped. */
   let round = 0;
 
+  // Drawing the card anew between press and release would replace the button and lose the click.
+  let isPressed = false;
+  let isStale = false;
+  card.addEventListener("mousedown", (event) => {
+    // A menu may keep the release to itself.
+    if (event.target instanceof HTMLSelectElement) return;
+    isPressed = true;
+    const release = () => {
+      isPressed = false;
+      if (isStale) render();
+    };
+    // The click comes directly after this event.
+    addEventListener("mouseup", () => setTimeout(release), { once: true, capture: true });
+  });
+
   const aiName = () => providers?.list.find(({ id }) => id === providers?.chosen)?.label ?? "AI";
 
   async function load<T>(request: () => Promise<Reply<T>>, store: (state: Loaded<T>) => void) {
@@ -106,13 +121,18 @@ export function openCard({ field, target, word, at, ask, onClose }: CardOptions)
       copyOnly = true;
       notice = "Trang này không cho thay chữ. Bấm Chép rồi tự dán vào.";
     } else {
-      notice = "Câu đã thay đổi. Đóng thẻ rồi bấm lại vào chữ.";
+      notice = "Câu đã thay đổi. Đóng thẻ rồi bấm lại vào chữ. Nếu chữ trong ô bị sai, bấm Ctrl+Z.";
     }
     render();
   }
 
   function render() {
     if (!host.isConnected) return;
+    if (isPressed) {
+      isStale = true;
+      return;
+    }
+    isStale = false;
     const tabButton = (name: typeof tab, label: string) =>
       h("button", { class: "tab", pressed: tab === name, onclick: () => { tab = name; notice = ""; loadTab(); } }, label);
     card.replaceChildren(

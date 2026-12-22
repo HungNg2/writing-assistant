@@ -23,7 +23,7 @@
 - API key không bao giờ có trong code, addon, log hay khung chat. Server chỉ giữ SHA-256 của mã truy cập.
 - Tên model chỉ nằm trong cấu hình.
 - Không chép code từ extension LanguageTool, không gọi server riêng của họ.
-- Firefox tối thiểu 142 (khai báo `data_collection_permissions`), Chrome tối thiểu 126, Manifest V3.
+- Firefox tối thiểu 153 (bản dài hạn hiện tại; bản 142 không nạp được script của addon khi thử), Chrome tối thiểu 126, Manifest V3.
 - Mỗi commit kết thúc bằng hai dòng ghi công mà phiên làm việc yêu cầu.
 
 ## Review Focus
@@ -340,7 +340,7 @@ type Settings = { serverUrl: string; token: string; provider: string | null; dis
 - Chế độ dữ liệu mẫu trong trang cài đặt: thẻ trả lời bằng dữ liệu bịa có đánh dấu, không gọi mạng, để thử nút Thay khi chưa có server.
 - Script chạy trên trang không mang theo zod; hằng số dùng chung nằm ở `shared/src/limits.ts`.
 - Trang cài đặt: địa chỉ server, mã truy cập, nút "Kiểm tra kết nối". Bật/tắt theo trang nằm trong cửa sổ biểu tượng addon.
-- Manifest: quyền `storage`, `activeTab`; `host_permissions` là `https://*/*` và `http://localhost/*`; gecko id `writing-assistant@personal.local`; `strict_min_version` 142.0; khai báo `data_collection_permissions.required: ["personalCommunications", "websiteContent"]`. Kiểm tra tên hai mục này với tài liệu Mozilla khi chạy `web-ext lint`.
+- Manifest: quyền `storage`, `activeTab`; `host_permissions` là `https://*/*` và `http://localhost/*`; gecko id `writing-assistant@personal.local`; `strict_min_version` 153.0; khai báo `data_collection_permissions.required: ["personalCommunications", "websiteContent"]`. Kiểm tra tên hai mục này với tài liệu Mozilla khi chạy `web-ext lint`.
 
 Câu báo lỗi cố định:
 

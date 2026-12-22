@@ -12,6 +12,9 @@ import { createApp, hashToken } from "../../server/src/app.ts";
 import { type AiProvider, ProviderError, type ProviderErrorCode } from "../../server/src/providers.ts";
 
 // The real extension in Chromium against the real server code. Only the AI is made up: it goes by the target.
+// On a busy computer a single click in one of many tabs has taken 3 seconds.
+vi.setConfig({ testTimeout: 20_000 });
+
 const TOKEN = "e2e-token";
 const word = (extra: object = {}) => ({
   lang: "de", lemma: "warten", partOfSpeech: "Verb", article: null, plural: null, definition: "bleiben, bis jemand kommt",
@@ -63,6 +66,7 @@ beforeAll(async () => {
   server = createServer((request, response) => {
     if (request.url?.startsWith("/v1/")) return listener(request, response);
     response.setHeader("content-type", "text/html; charset=utf-8");
+    if (request.url === "/strict") response.setHeader("content-security-policy", "default-src 'none'");
     response.end('<!doctype html><title>SEITENTITEL</title><body style="font:18px sans-serif;padding:200px 40px"><p>FREMDE NACHRICHT</p><form></form>');
   });
   await new Promise<void>((done) => server.listen(0, "127.0.0.1", done));
@@ -123,9 +127,9 @@ async function clickWord(tab: Page, text: string): Promise<Locator> {
   return box;
 }
 /** Not expect.poll, which does not work in tests that run side by side. */
-const WAIT = { timeout: 3000 };
+const WAIT = { timeout: 8000 };
 const callsFor = (part: string) => calls.filter(({ user }) => user.target.includes(part));
-const until = (locator: Locator) => locator.waitFor({ timeout: 3000 });
+const until = (locator: Locator) => locator.waitFor({ timeout: 8000 });
 
 describe("before it is set up", () => {
   test("the card says what is missing and calls nothing", async ({ tab }) => {
@@ -223,6 +227,16 @@ describe.concurrent("set up", () => {
     expect(await card(tab).count()).toBe(1);
     expect(await card(tab).textContent()).toContain("Wort: Danach");
   });
+  test("an answer that arrives while a button is held down does not swallow the click", async ({ tab }) => {
+    await clickWord(tab, "Langsam für mich.");
+    await vi.waitFor(() => expect(waitFor.has("Langsam für mich.")).toBe(true), WAIT);
+    await card(tab).getByRole("button", { name: "Câu", exact: true }).hover();
+    await tab.mouse.down();
+    waitFor.get("Langsam für mich.")?.();
+    await tab.waitForTimeout(300);
+    await tab.mouse.up();
+    await vi.waitFor(() => expect(callsFor("Langsam für mich.")).toHaveLength(2), WAIT);
+  });
   test("another language is named, not guessed", async ({ tab }) => {
     await clickWord(tab, "Xin chào.");
     await until(card(tab).getByText("Chỉ hỗ trợ tiếng Đức và tiếng Anh"));
@@ -260,6 +274,12 @@ describe.concurrent("set up", () => {
     await tab.keyboard.press("Escape");
     expect(await card(tab).count()).toBe(0);
     expect(await tab.title()).toBe("SEITENTITEL");
+  });
+  test("the card keeps its looks on a page with a strict content security policy", async ({ tab }) => {
+    await tab.goto(`${origin}/strict`);
+    await clickWord(tab, "Streng ist es.");
+    await until(card(tab).getByText("Wort: Streng"));
+    expect(await card(tab).evaluate((element) => getComputedStyle(element).display)).toBe("flex");
   });
   test("the card stays inside a small window", async ({ tab }) => {
     await tab.setViewportSize({ width: 420, height: 420 });

@@ -76,8 +76,14 @@ type Box = { element: HTMLElement; text: () => string; select: () => void };
 type Way = (element: HTMLElement, next: string) => void;
 
 /** Neither way sends a key event, so neither can trigger "send on Enter". */
-const insertText: Way = (_, next) => {
+const insertText: Way = (element, next) => {
+  // When the old text fills a whole node, as a bold word does, Firefox drops the space after it, unless
+  // spaces count. Nothing is drawn in between, so nobody sees the change of style.
+  const style = element.getAttribute("style");
+  if (!(element instanceof HTMLTextAreaElement || element instanceof HTMLInputElement)) element.style.whiteSpace = "pre-wrap";
   document.execCommand("insertText", false, next);
+  if (style === null) element.removeAttribute("style");
+  else element.setAttribute("style", style);
 };
 const paste: Way = (element, next) => {
   // In Firefox a page can only read objects that were made in its own world.

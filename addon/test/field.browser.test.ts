@@ -6,6 +6,9 @@ import type { Kind, TestPage } from "./pages/editors.ts";
 
 declare const page: TestPage;
 
+// On a busy computer a single click in one of many tabs has taken 3 seconds.
+vi.setConfig({ testTimeout: 20_000 });
+
 const KINDS: Kind[] = ["textarea", "contenteditable", "lexical", "prosemirror"];
 const TEXT = "die Frau, die lacht\nzweite Zeile";
 
@@ -35,7 +38,7 @@ const test = base.extend<{ tab: Page }>({
 });
 
 /** Not expect.poll, which does not work in tests that run side by side. */
-const WAIT = { timeout: 3000 };
+const WAIT = { timeout: 8000 };
 const open = (tab: Page, kind: Kind) => tab.evaluate((k) => page.open(k), kind);
 const text = (tab: Page) => tab.evaluate(() => page.field?.text());
 const model = (tab: Page) => tab.evaluate(() => page.editor?.model());
