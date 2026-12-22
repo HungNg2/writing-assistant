@@ -3,6 +3,12 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@writing-assistant/shared": "*"
+    "@anthropic-ai/sdk": "1.24",
+    "@writing-assistant/shared": "*",
+    "openai": "7.80",
+    "zod": "4.6"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
   }
 }
