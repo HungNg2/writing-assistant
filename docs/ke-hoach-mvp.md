@@ -338,7 +338,7 @@ type Settings = { serverUrl: string; token: string; provider: string | null; dis
 - Đóng thẻ hoặc bấm từ khác: bỏ qua phản hồi cũ đến muộn.
 - Thẻ nằm trong Shadow DOM, dùng `textContent` cho mọi chữ từ AI, có sáng/tối theo hệ thống, luôn nằm trọn trong khung nhìn, Esc hoặc bấm ngoài để đóng. Bấm trong thẻ không làm ô nhập mất vùng chọn.
 - Trang cài đặt: địa chỉ server, mã truy cập, nút "Kiểm tra kết nối". Bật/tắt theo trang nằm trong cửa sổ biểu tượng addon.
-- Manifest: quyền `storage`, `activeTab`; `host_permissions` là `https://*/*` và `http://localhost/*`; gecko id `writing-assistant@personal.local`; `strict_min_version` 140.0; khai báo `data_collection_permissions.required: ["personalCommunications", "websiteContent"]`. Kiểm tra tên hai mục này với tài liệu Mozilla khi chạy `web-ext lint`.
+- Manifest: quyền `storage`, `activeTab`; `host_permissions` là `https://*/*` và `http://localhost/*`; gecko id `writing-assistant@personal.local`; `strict_min_version` 142.0; khai báo `data_collection_permissions.required: ["personalCommunications", "websiteContent"]`. Kiểm tra tên hai mục này với tài liệu Mozilla khi chạy `web-ext lint`.
 
 Câu báo lỗi cố định:
 
