@@ -35,7 +35,7 @@ Phần chưa kiểm được (ví dụ cần Firefox) thành issue riêng trư�
 
 Kiểm tra chính là chạy tại chỗ trước khi push. Phút GitHub Actions miễn phí khi repo công khai, và tính vào hạn mức của tài khoản khi repo riêng tư.
 
-**Hiện chưa có CI.** `ci.yml` được thêm cùng khung repo, và chỉ tự chạy khi biến `CI_AUTO` của repo là `true` (Settings → Secrets and variables → Actions → Variables). Mặc định là tắt.
+**CI tự động đang tắt.** `ci.yml` chỉ tự chạy khi biến `CI_AUTO` của repo là `true` (Settings → Secrets and variables → Actions → Variables).
 
 Khi CI tắt:
 
