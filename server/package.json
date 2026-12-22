@@ -4,11 +4,14 @@
   "type": "module",
   "dependencies": {
     "@anthropic-ai/sdk": "1.24",
+    "@hono/node-server": "^2.1.13",
     "@writing-assistant/shared": "*",
+    "hono": "^5.0.5",
     "openai": "7.80",
     "zod": "4.6"
   },
   "scripts": {
+    "start": "node --env-file=.env src/main.ts",
     "typecheck": "tsc --noEmit"
   }
 }
