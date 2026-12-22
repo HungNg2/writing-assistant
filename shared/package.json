@@ -2,7 +2,10 @@
   "name": "@writing-assistant/shared",
   "private": true,
   "type": "module",
-  "exports": "./src/contract.ts",
+  "exports": {
+    ".": "./src/contract.ts",
+    "./limits": "./src/limits.ts"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit"
   },

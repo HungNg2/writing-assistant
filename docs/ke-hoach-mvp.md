@@ -23,7 +23,7 @@
 - API key không bao giờ có trong code, addon, log hay khung chat. Server chỉ giữ SHA-256 của mã truy cập.
 - Tên model chỉ nằm trong cấu hình.
 - Không chép code từ extension LanguageTool, không gọi server riêng của họ.
-- Firefox tối thiểu 142 (khai báo `data_collection_permissions`), Chrome tối thiểu 120, Manifest V3.
+- Firefox tối thiểu 142 (khai báo `data_collection_permissions`), Chrome tối thiểu 126, Manifest V3.
 - Mỗi commit kết thúc bằng hai dòng ghi công mà phiên làm việc yêu cầu.
 
 ## Review Focus
@@ -50,7 +50,6 @@ addon/lib/field.ts            đọc và thay chữ trong ô nhập
 addon/lib/messages.ts         tin nhắn giữa content script và phần nền
 addon/ui/card.ts              thẻ Từ / Câu (Shadow DOM)
 addon/entrypoints/            background.ts, content.ts, options/
-spike/                        bản thử, xóa sau Task 1 và 1b
 ```
 
 ---
@@ -338,6 +337,8 @@ type Settings = { serverUrl: string; token: string; provider: string | null; dis
 - Bấm đúp mở tab Từ và tra ngay. Sang tab Câu thì gọi `correct`. Mỗi nút sắc thái gọi `rewrite` lần đầu, sau đó dùng kết quả đã có khi thẻ còn mở. Bôi đen nhiều hơn một từ: hiện nút nhỏ; bấm nút mới mở tab Câu cho vùng chọn.
 - Đóng thẻ hoặc bấm từ khác: bỏ qua phản hồi cũ đến muộn.
 - Thẻ nằm trong Shadow DOM, dùng `textContent` cho mọi chữ từ AI, có sáng/tối theo hệ thống, luôn nằm trọn trong khung nhìn, Esc hoặc bấm ngoài để đóng. Bấm trong thẻ không làm ô nhập mất vùng chọn.
+- Chế độ dữ liệu mẫu trong trang cài đặt: thẻ trả lời bằng dữ liệu bịa có đánh dấu, không gọi mạng, để thử nút Thay khi chưa có server.
+- Script chạy trên trang không mang theo zod; hằng số dùng chung nằm ở `shared/src/limits.ts`.
 - Trang cài đặt: địa chỉ server, mã truy cập, nút "Kiểm tra kết nối". Bật/tắt theo trang nằm trong cửa sổ biểu tượng addon.
 - Manifest: quyền `storage`, `activeTab`; `host_permissions` là `https://*/*` và `http://localhost/*`; gecko id `writing-assistant@personal.local`; `strict_min_version` 142.0; khai báo `data_collection_permissions.required: ["personalCommunications", "websiteContent"]`. Kiểm tra tên hai mục này với tài liệu Mozilla khi chạy `web-ext lint`.
 

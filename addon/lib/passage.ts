@@ -1,4 +1,5 @@
-import { MAX_CONTEXT, type Passage } from "@writing-assistant/shared";
+import type { Passage } from "@writing-assistant/shared";
+import { MAX_CONTEXT } from "@writing-assistant/shared/limits";
 
 /** UTF-16 offsets, like the DOM uses. */
 export type Span = { start: number; end: number };

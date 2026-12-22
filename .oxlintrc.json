@@ -2,5 +2,5 @@
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "categories": { "correctness": "error", "suspicious": "error" },
   "rules": { "no-console": "error" },
-  "ignorePatterns": ["**/.output/**", "**/.wxt/**", "**/dist/**", "spike/**"]
+  "ignorePatterns": ["**/.output/**", "**/.wxt/**", "**/dist/**"]
 }

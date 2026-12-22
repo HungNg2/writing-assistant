@@ -1,7 +1,7 @@
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 import { type Browser, chromium, type Page } from "playwright";
-import { afterAll, beforeAll, describe, expect, test as base } from "vitest";
+import { afterAll, beforeAll, describe, expect, test as base, vi } from "vitest";
 import type { Kind, TestPage } from "./pages/editors.ts";
 
 declare const page: TestPage;
@@ -34,6 +34,8 @@ const test = base.extend<{ tab: Page }>({
   },
 });
 
+/** Not expect.poll, which does not work in tests that run side by side. */
+const WAIT = { timeout: 3000 };
 const open = (tab: Page, kind: Kind) => tab.evaluate((k) => page.open(k), kind);
 const text = (tab: Page) => tab.evaluate(() => page.field?.text());
 const model = (tab: Page) => tab.evaluate(() => page.editor?.model());
@@ -51,7 +53,7 @@ describe.concurrent.each(KINDS)("%s", (kind) => {
     expect(await model(tab)).toBe("die Frau, jene lacht\nzweite Zeile");
     expect(await tab.evaluate(() => [page.keys, page.submits])).toEqual([0, 0]);
     await tab.keyboard.press("Control+z");
-    await expect.poll(() => model(tab)).toBe(TEXT);
+    await vi.waitFor(async () => expect(await model(tab)).toBe(TEXT), WAIT);
   });
   test("replaces a whole sentence that has a bold part, and one on the second line", async ({ tab }) => {
     await open(tab, kind);

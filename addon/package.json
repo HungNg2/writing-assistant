@@ -6,9 +6,11 @@
   "scripts": {
     "typecheck": "wxt prepare && tsc --noEmit",
     "build": "wxt build -b firefox --mv3 && wxt build -b chrome",
-    "lint:firefox": "web-ext lint --source-dir .output/firefox-mv3 --warnings-as-errors"
+    "lint:firefox": "web-ext lint --source-dir .output/firefox-mv3 --warnings-as-errors",
+    "zip": "wxt zip -b firefox --mv3 && wxt zip -b chrome"
   },
   "devDependencies": {
+    "@hono/node-server": "^2.1.13",
     "@lexical/history": "0.54.0",
     "@lexical/rich-text": "0.54.0",
     "esbuild": "0.28.2",
