@@ -293,14 +293,14 @@ test("câu không có dấu chấm: lấy hết dòng", ...)
 **Produces:**
 
 ```ts
-interface Field { text(): string; selection(): Span; rectOf(s: Span): DOMRect;
+interface Field { text(): string; selection(): Span;
   replace(s: Span, expected: string, next: string): Promise<"replaced" | "changed" | "unsupported"> }
 function fieldFrom(target: EventTarget | null): Field | null;
 ```
 
 - `fieldFrom` nhận `textarea`, `input` loại `text`/`search`, và `contenteditable`. Trả `null` với mật khẩu, `autocomplete` bắt đầu bằng `cc-` hoặc bằng `one-time-code`, ô `readonly`/`disabled`, và trên `docs.google.com`.
 - `replace` kiểm tra `text().slice(s.start, s.end) === expected` trước. Khác thì trả `"changed"` và không động vào ô.
-- Thử các cách theo thứ tự trong `docs/spike-thay-chu.md`. Sau mỗi cách đợi tối đa 300 ms rồi so toàn bộ nội dung. Chữ bị trả về như cũ thì thử cách kế; nội dung sai khác thì hoàn tác. Hết cách thì `"unsupported"`.
+- Thử các cách theo thứ tự trong `docs/spike-thay-chu.md`. Sau mỗi cách đợi tối đa 300 ms rồi so toàn bộ nội dung. Chữ bị trả về như cũ thì thử cách kế; nội dung sai khác thì dừng và trả `"changed"`, không tự hoàn tác vì có thể xóa nhầm chữ người dùng vừa gõ. Hết cách, hoặc chữ mới dài hơn `maxlength`, thì `"unsupported"`.
 - Không bao giờ phát sự kiện phím, nên không thể kích hoạt gửi tin bằng Enter.
 
 - [ ] **Step 1: Viết test hỏng**, chạy trên `textarea`, `contenteditable`, Lexical, ProseMirror
