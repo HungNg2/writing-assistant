@@ -1,0 +1,10 @@
+*
+!package.json
+!package-lock.json
+!shared
+!server
+!addon/package.json
+**/node_modules
+**/test
+**/.env*
+server/eval
