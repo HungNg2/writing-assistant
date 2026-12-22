@@ -7,7 +7,7 @@ Câu hỏi: thay một từ trong ô chat có được trang giữ lại không,
 
 ## Kết quả trong Chromium
 
-Đo ngày 22/12/2026 bằng addon thật cài trong Chromium trên Linux (`cd spike && npm ci && npm run check`). Mỗi trang có câu *"die Frau, die lacht"*; bấm đúp vào chữ "die" thứ hai.
+Đo ngày 22/12/2026 bằng addon thật cài trong Chromium trên Linux bằng addon thử, nay đã xóa. Mỗi trang có câu *"die Frau, die lacht"*; bấm đúp vào chữ "die" thứ hai.
 
 | Trang thử | Cách A | Cách B | Ctrl+Z hoàn tác |
 |---|---|---|---|
@@ -18,27 +18,23 @@ Câu hỏi: thay một từ trong ô chat có được trang giữ lại không,
 
 Lần nào cũng thay đúng chữ "die" thứ hai, không phát sự kiện phím và không gửi biểu mẫu. Kết quả đọc từ dữ liệu bên trong của Lexical và ProseMirror, không chỉ từ chữ hiện trên màn hình.
 
-Trên Windows, bấm đúp có thể chọn luôn dấu cách sau từ. Addon phải bỏ dấu cách này ra, nếu không hai từ sẽ dính vào nhau. Bài thử có giả lập trường hợp này (`WINDOWS=1 npm run check`).
+Trên Windows, bấm đúp có thể chọn luôn dấu cách sau từ. Addon phải bỏ dấu cách này ra, nếu không hai từ sẽ dính vào nhau. Addon thử đã giả lập trường hợp này.
 
 ## Kết quả trên trang thật
 
 Chưa thử, theo dõi ở [SPIKE2](https://github.com/HungNg2/writing-assistant/issues/2). Kết quả trong Chromium ở trên **không** nói gì về Firefox, WhatsApp Web, Messenger hay Gmail.
 
-| Trang | Firefox: A | Firefox: B | Chrome: A | Chrome: B |
-|---|---|---|---|---|
-| WhatsApp Web | | | | |
-| Messenger | | | | |
-| Gmail | | | | |
+| Trang | Firefox | Chrome |
+|---|---|---|
+| WhatsApp Web | | |
+| Messenger | | |
+| Gmail | | |
 
 ### Cách thử
 
-1. Tạo file cài: `cd spike && npm run pack`, file nằm ở `spike/out/spike.zip`.
-2. **Firefox:** mở `about:debugging#/runtime/this-firefox` → *Load Temporary Add-on* → chọn file zip. **Chrome:** giải nén, mở `chrome://extensions` → bật *Developer mode* → *Load unpacked* → chọn thư mục vừa giải nén.
-3. Tải lại trang chat, gõ `die Frau, die lacht`, **không bấm gửi**, rồi bấm đúp vào chữ "die" thứ hai.
-4. Bấm *Cách A*, ghi dòng chữ hiện ra. Bấm Ctrl+Z, bấm đúp lại, rồi thử *Cách B*.
-5. Xóa câu vừa gõ. Thử xong thì gỡ addon.
+Thử bằng chính addon thật, với chế độ dữ liệu mẫu, nên không cần server hay API key. Các bước cài và thử nằm ở [hướng dẫn thử](thu-app.md).
 
-Firefox không hiện thẻ thì bấm biểu tượng mảnh ghép trên thanh công cụ và cho phép addon chạy trên trang đó.
+Ghi vào bảng trên một trong ba kết quả: **Giữ được** (chữ mới còn nguyên), **Chép** (thẻ báo trang không cho thay), hoặc **Sai** (nội dung bị hỏng).
 
 ## Quyết định
 

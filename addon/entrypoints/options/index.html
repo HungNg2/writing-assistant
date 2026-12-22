@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="manifest.open_in_tab" content="true" />
+    <title>Cài đặt Trợ lý viết</title>
+    <link rel="stylesheet" href="../../ui/page.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Trợ lý viết</h1>
+      <p>Bấm đúp vào một từ bạn vừa viết để xem nghĩa. Bôi đen nhiều chữ rồi bấm "Sửa câu" để sửa cả đoạn.</p>
+      <form id="form">
+        <label class="check"><input type="checkbox" id="demo" /> <span>Dùng thử với dữ liệu mẫu<small>Không cần server hay API key, không gửi gì ra ngoài. Dùng để xem thẻ và thử nút "Thay" trên các trang chat.</small></span></label>
+        <fieldset id="server">
+          <label>Địa chỉ server <input id="serverUrl" type="url" placeholder="https://…" autocomplete="off" spellcheck="false" /></label>
+          <label>Mã truy cập của máy này <input id="token" type="password" autocomplete="off" /></label>
+        </fieldset>
+        <button type="submit">Lưu và kiểm tra kết nối</button>
+        <p id="result" role="status"></p>
+      </form>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
