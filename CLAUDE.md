@@ -4,7 +4,7 @@ Personal browser extension (single user, the owner) for Firefox and Chrome, plus
 
 **Before any task**, read the task's GitHub issue, [docs/tien-do.md](docs/tien-do.md) (what works today, what is missing) and [docs/quy-trinh.md](docs/quy-trinh.md) (issue fields, handoff, review, CI). `docs/00-tong-quan.md` (Vietnamese) holds the design and wins over `docs/ke-hoach-mvp.md` (files, interfaces and tests per task) where they differ. Follow its decisions (D1–D11) unless the user changes them.
 
-**Checks** (available once CORE1 is merged): `npm test`, `npm run lint`, `npm run typecheck`; for changes in `addon/`, also `npm run build` and `npm run lint:firefox`. Run them locally before every push; automatic CI is off by default.
+**Checks:** `npm test`, `npm run lint`, `npm run typecheck`; for changes in `addon/`, also `npm run build` and `npm run lint:firefox`. Run them locally before every push; automatic CI is off by default.
 
 ## Rules that must not break
 - No network call before the user clicks. Never switch to another AI on our own.

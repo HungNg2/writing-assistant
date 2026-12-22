@@ -23,7 +23,7 @@
 - API key không bao giờ có trong code, addon, log hay khung chat. Server chỉ giữ SHA-256 của mã truy cập.
 - Tên model chỉ nằm trong cấu hình.
 - Không chép code từ extension LanguageTool, không gọi server riêng của họ.
-- Firefox tối thiểu 140 (khai báo `data_collection_permissions`), Chrome tối thiểu 120, Manifest V3.
+- Firefox tối thiểu 142 (khai báo `data_collection_permissions`), Chrome tối thiểu 120, Manifest V3.
 - Mỗi commit kết thúc bằng hai dòng ghi công mà phiên làm việc yêu cầu.
 
 ## Review Focus

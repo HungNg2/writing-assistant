@@ -1,0 +1,37 @@
+name: CI
+
+# The repository variable CI_AUTO is the switch:
+# - not "true": nothing runs by itself, only a manual run (workflow_dispatch) does.
+# - "true": every pull request and every push to main runs the job.
+# A job skipped by `if` counts as passed, so a green check alone proves nothing.
+on:
+  pull_request:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: checks
+    if: github.event_name == 'workflow_dispatch' || vars.CI_AUTO == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run lint:firefox

@@ -1,0 +1,8 @@
+{
+  "name": "@writing-assistant/server",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@writing-assistant/shared": "*"
+  }
+}
