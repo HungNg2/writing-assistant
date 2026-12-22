@@ -1,8 +1,7 @@
 import { z } from "zod";
+import { MAX_CONTEXT, MAX_SYNONYMS, MAX_TARGET } from "./limits.ts";
 
-export const MAX_TARGET = 2000;
-export const MAX_CONTEXT = 2000;
-export const MAX_SYNONYMS = 6;
+export { MAX_CONTEXT, MAX_SYNONYMS, MAX_TARGET };
 
 export const ToneSchema = z.enum(["natural", "polite", "casual", "concise", "humanize"]);
 export type Tone = z.infer<typeof ToneSchema>;

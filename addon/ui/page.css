@@ -1,0 +1,15 @@
+:root { color-scheme: light dark; font: 15px/1.5 system-ui, sans-serif; }
+body { margin: 0; }
+main { max-width: 560px; margin: 0 auto; padding: 32px 20px; }
+h1 { font-size: 24px; margin: 0 0 8px; }
+label { display: block; margin: 16px 0; }
+label input:not([type="checkbox"]) { display: block; width: 100%; box-sizing: border-box; margin-top: 4px; padding: 8px; font: inherit; }
+.check { display: flex; gap: 10px; align-items: baseline; }
+small { display: block; opacity: 0.75; }
+fieldset { border: 0; margin: 0; padding: 0; }
+fieldset:disabled { opacity: 0.5; }
+button { font: inherit; padding: 8px 14px; cursor: pointer; }
+.good { color: light-dark(#1a6b35, #7fd49b); }
+.bad { color: light-dark(#b3261e, #ff9d94); }
+.popup { width: 240px; padding: 12px; }
+.popup .check { margin: 0 0 12px; }
